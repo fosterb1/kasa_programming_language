@@ -34,6 +34,7 @@ git fetch origin
 git switch -c dev/g21-stdlib-boundary-conformance-20261216 --track origin/dev/g21-stdlib-boundary-conformance-20261216
 python -m pytest -q tests/test_stdlib_foundation.py tests/test_validate_kasa_catalog.py tests/test_experimental_module_source.py
 node --test tests/test_stdlib_foundation.cjs
+$env:PYTHONPATH = (Resolve-Path .\src).Path
 python scripts/validate_kasa_catalog.py
 ```
 
@@ -55,3 +56,10 @@ Use this last command only if that exact local binary exists and is current; oth
 - Real browser/native WASM parity is not established by Node simulated runtime tests.
 
 Next implement checked argument/type contracts and a reviewed source identity update across catalog and linker in a separate change; then expand browser and native validation.
+
+## Windows evidence and package-path fix (2026-12-16)
+
+- Maintainer reported **10/10 PASS** from `node --test tests/test_stdlib_foundation.cjs` on the G2.1.1 branch.
+- Direct `python scripts/validate_kasa_catalog.py` failed with `ModuleNotFoundError: No module named 'kasa'`: invoking a script by its pathname does not automatically add repository `src` to Python's import path.
+- The documented command now sets `PYTHONPATH` to the repository `src` directory in the current PowerShell session before invoking the validator; **validator pass is pending**. This is a test-environment fix, not a catalog hash/source mutation.
+- Python pytest and native/KBC1 outcomes for this checkpoint have not yet been supplied. Do not merge until the acceptance gate is evidenced.
