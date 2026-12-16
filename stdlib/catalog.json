@@ -10,10 +10,11 @@
         "kasa_sum",
         "kasa_clamp_bounds_valid",
         "kasa_abs_int64_safe",
-        "kasa_add_int64_safe"
+        "kasa_add_int64_safe",
+        "kasa_sum_int64_checked"
       ],
       "dependencies": [],
-      "content_identity": "sha256:d972d1bdc93907455ad96a44243bd7f186b27589584677e190049360b2c3be18"
+      "content_identity": "sha256:ca3706a5ba1425c3dd395b041500e1819f0c4d660586a70597658d00e2e7b839"
     },
     {
       "id": "collections",
