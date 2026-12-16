@@ -55,3 +55,9 @@ The expected focused runner count is **11 shared scenarios**. Report actual test
 3. Specify exact 64-bit overflow handling for `kasa_abs` and `kasa_sum`, and future arbitrary-precision KBC2 interoperation.
 4. Run real browser/WebAssembly parity for relevant cases.
 5. Merge this small experimental helper **only after the maintainer reports required local checks pass**.
+
+## Maintainer-reported acceptance — 2026-12-16
+
+Maintainer states **ALL PASSED** after being given the Windows catalog validator, Python pytest, Node 11-scenario shared suite, and optional native/KBC1 commands. Exact command-by-command logs were not pasted here, so the evidence is **maintainer-reported**; it is not independently reproduced on Windows in this session and is not a production/security certification.
+
+Final branch review confirms the change is limited to the experimental bounds predicate, its declared catalog export and source pins, one additional shared conformance program, and documentation. GitHub's math source blob SHA matched the updated legacy linker pin. The existing `kasa_clamp` behavior is unchanged; no implicit validation is claimed. This isolated G2.1.2a slice is authorized for normal merge after PR review.
