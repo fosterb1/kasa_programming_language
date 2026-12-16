@@ -7,10 +7,11 @@
       "exports": [
         "kasa_abs",
         "kasa_clamp",
-        "kasa_sum"
+        "kasa_sum",
+        "kasa_clamp_bounds_valid"
       ],
       "dependencies": [],
-      "content_identity": "sha256:bea853aff3a4c5ad1fa3ffa12de567b39a360d02c46d79bb6f4c3dbef7a3c3fa"
+      "content_identity": "sha256:360c4bc9751c92ba5458a8086b616252462e282eef87f8a1b78d648a3aee1c60"
     },
     {
       "id": "collections",
