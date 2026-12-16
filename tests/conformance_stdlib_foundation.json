@@ -59,6 +59,16 @@
       "name": "g212_clamp_bounds_validation",
       "source": "ka kasa_clamp_bounds_valid(0, 10)\nka kasa_clamp_bounds_valid(3, 3)\nka kasa_clamp_bounds_valid(10, 0)\nka kasa_clamp_bounds_valid(-10, -5)\nka kasa_clamp_bounds_valid(4, -4)",
       "expected_stdout": "nokware\nnokware\natoro\nnokware\natoro\n"
+    },
+    {
+      "name": "g213_abs_int64_min_boundary",
+      "source": "ka kasa_abs_int64_safe(-9223372036854775808)\nka kasa_abs_int64_safe(-9223372036854775807)\nka kasa_abs_int64_safe(0)\nka kasa_abs_int64_safe(9223372036854775807)",
+      "expected_stdout": "atoro\nnokware\nnokware\nnokware\n"
+    },
+    {
+      "name": "g213_add_int64_safe_boundaries",
+      "source": "ka kasa_add_int64_safe(9223372036854775807, 0)\nka kasa_add_int64_safe(9223372036854775807, 1)\nka kasa_add_int64_safe(9223372036854775806, 1)\nka kasa_add_int64_safe(-9223372036854775808, 0)\nka kasa_add_int64_safe(-9223372036854775808, -1)\nka kasa_add_int64_safe(-9223372036854775807, -1)\nka kasa_add_int64_safe(9223372036854775807, -9223372036854775808)\nka kasa_add_int64_safe(-9223372036854775808, 9223372036854775807)",
+      "expected_stdout": "nokware\natoro\nnokware\nnokware\natoro\nnokware\nnokware\nnokware\n"
     }
   ]
 }
