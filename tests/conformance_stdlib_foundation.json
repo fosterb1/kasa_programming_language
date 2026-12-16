@@ -54,6 +54,11 @@
       "name": "g21_nested_helpers_portable",
       "source": "ma values = [-8, 3, 2]\nka kasa_abs(kasa_sum(values))\nka kasa_clamp(kasa_abs(-12), 1, 10)\nka kasa_count_equal(values, -8)\nka kasa_contains(values, 2)",
       "expected_stdout": "3\n10\n1\nnokware\n"
+    },
+    {
+      "name": "g212_clamp_bounds_validation",
+      "source": "ka kasa_clamp_bounds_valid(0, 10)\nka kasa_clamp_bounds_valid(3, 3)\nka kasa_clamp_bounds_valid(10, 0)\nka kasa_clamp_bounds_valid(-10, -5)\nka kasa_clamp_bounds_valid(4, -4)",
+      "expected_stdout": "nokware\nnokware\natoro\nnokware\natoro\n"
     }
   ]
 }

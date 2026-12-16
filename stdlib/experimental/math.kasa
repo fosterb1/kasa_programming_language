@@ -28,3 +28,8 @@ dwumadie kasa_sum(values)
     awiei
     sanma result
 awiei
+
+# Guard for callers until portable exception support is defined.
+dwumadie kasa_clamp_bounds_valid(low, high)
+    sanma low <= high
+awiei
