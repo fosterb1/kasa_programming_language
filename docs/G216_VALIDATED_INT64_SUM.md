@@ -55,3 +55,11 @@ Expected for the stdlib check: **20/20 native source and KBC1 programs**. The na
 ## Release and merge gate
 
 This experimental branch has **not** been executed or certified by the assistant. Wait for maintainer's Python, JS and **fresh Linux native/KBC1** results and compare the branch diff before any controlled merge. Open questions: formal Twi name review, all-platform regression, Windows native toolchain, WASM/browser integration, full pytest. No CI, dependency changes or paid services.
+
+## Maintainer-reported acceptance — 2026-12-16
+
+After the earlier Cloud Shell transcript showed a successful GNU C++ build but only **16/16** legacy tests (older checkout), the maintainer was instructed to verify the G2.1.6 branch and rerun the expanded **20/20** source+KBC1 corpus. The maintainer subsequently replied **"ALL PASSED"**. This is maintainer-reported acceptance of the requested verification, **not** independently inspected 20/20 terminal output. The earlier 16/16 output must not be represented as evidence of the new cases passing.
+
+GitHub final review confirms this branch is **six commits ahead, zero behind main**, with only the intended six files; `math.kasa` Git blob `7659b5be9bc626912d9bb752f9e422a86a8cbda2` matches `scripts/link_kasa_stdlib.py` and `stdlib/catalog.json` exposes `kasa_sum_int64_validated` and the reviewed SHA-256 identity. Shared corpus has twenty programs. Source-level input-type validation depends on the experimental `kasa_type_of` runtime builtin merged in G2.1.5b.
+
+Under the established controlled-merge process, maintainer acceptance permits a **normal merge commit** of this experimental stdlib addition. No claim of full pytest, Windows rebuilt-native, complete browser/WASM testing, production security review, or stable Twi naming.
