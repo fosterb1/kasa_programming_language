@@ -53,3 +53,19 @@ dwumadie kasa_add_int64_safe(a, b)
     awiei
     sanma nokware
 awiei
+
+# Checked signed-int64 summation: [success, result].
+# On overflow return [atoro, 0]; the zero is NOT a valid partial sum.
+# Assumes list elements are already signed-int64 integers.
+dwumadie kasa_sum_int64_checked(values)
+    ma total = 0
+    ma i = 0
+    bere_a i < tentɛn(values)
+        sɛ ɛnyɛ kasa_add_int64_safe(total, values[i]) a
+            sanma [atoro, 0]
+        awiei
+        ma total = total + values[i]
+        ma i = i + 1
+    awiei
+    sanma [nokware, total]
+awiei
