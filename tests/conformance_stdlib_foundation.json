@@ -69,6 +69,21 @@
       "name": "g213_add_int64_safe_boundaries",
       "source": "ka kasa_add_int64_safe(9223372036854775807, 0)\nka kasa_add_int64_safe(9223372036854775807, 1)\nka kasa_add_int64_safe(9223372036854775806, 1)\nka kasa_add_int64_safe(-9223372036854775808, 0)\nka kasa_add_int64_safe(-9223372036854775808, -1)\nka kasa_add_int64_safe(-9223372036854775807, -1)\nka kasa_add_int64_safe(9223372036854775807, -9223372036854775808)\nka kasa_add_int64_safe(-9223372036854775808, 9223372036854775807)",
       "expected_stdout": "nokware\natoro\nnokware\nnokware\natoro\nnokware\nnokware\nnokware\n"
+    },
+    {
+      "name": "g214_checked_sum_empty_and_normal",
+      "source": "ka kasa_sum_int64_checked([])\nka kasa_sum_int64_checked([500, -200, 300])\nka kasa_sum_int64_checked([-9, 4, 5])\nka kasa_sum_int64_checked([-5, -10, 3])",
+      "expected_stdout": "[nokware, 0]\n[nokware, 600]\n[nokware, 0]\n[nokware, -12]\n"
+    },
+    {
+      "name": "g214_checked_sum_intermediate_positive_overflow",
+      "source": "ka kasa_sum_int64_checked([9223372036854775807, 1, -1])\nka kasa_sum_int64_checked([9223372036854775807, -1, 1])\nka kasa_sum_int64_checked([9223372036854775806, 1])",
+      "expected_stdout": "[atoro, 0]\n[nokware, 9223372036854775807]\n[nokware, 9223372036854775807]\n"
+    },
+    {
+      "name": "g214_checked_sum_intermediate_negative_overflow",
+      "source": "ka kasa_sum_int64_checked([-9223372036854775808, -1, 1])\nka kasa_sum_int64_checked([-9223372036854775808, 1, -1])\nka kasa_sum_int64_checked([-9223372036854775807, -1])",
+      "expected_stdout": "[atoro, 0]\n[nokware, -9223372036854775808]\n[nokware, -9223372036854775808]\n"
     }
   ]
 }
