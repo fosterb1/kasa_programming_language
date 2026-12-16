@@ -438,7 +438,7 @@
         case "name": {
           const [found, value] = env.get(e.value);
           if (found) return value;
-          if (["bisa", "tentɛn", "nɔma", "nsɛm"].includes(e.value)) return { __kind: "builtin", name: e.value };
+          if (["bisa", "tentɛn", "nɔma", "nsɛm", "kasa_type_of"].includes(e.value)) return { __kind: "builtin", name: e.value };
           this.error(e.token, "NameError", `Unknown name '${e.value}'`);
         }
         case "list": {
@@ -528,6 +528,18 @@
       }
       if (args.length !== 1) this.error(tok, "TypeError", `'${name}' expects 1 argument, got ${args.length}`);
       const value = args[0];
+      // G2.1.5b provisional technical name, pending linguistic review.
+      if (name === "kasa_type_of") {
+        if (value === null) return "null";
+        if (typeof value === "boolean") return "boolean";
+        if (typeof value === "bigint") return "integer";
+        if (value instanceof FloatValue) return "decimal";
+        if (typeof value === "string") return "text";
+        if (Array.isArray(value)) return "list";
+        if (value?.__kind === "function") return "function";
+        if (value?.__kind === "builtin") return "builtin";
+        this.error(tok, "TypeError", "Unsupported runtime value type");
+      }
       if (name === "tentɛn") {
         if (!Array.isArray(value) && typeof value !== "string") this.error(tok, "TypeError", "'tentɛn' requires text or a list");
         return BigInt(Array.isArray(value) ? value.length : length(value));
