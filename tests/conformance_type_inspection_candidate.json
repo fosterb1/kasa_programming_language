@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "description": "G2.1.5b provisional kasa_type_of builtin (Python/JS candidate only; NOT native/KBC1 parity)",
+  "cases": [
+    {
+      "name": "primitive_types_distinct",
+      "source": "ka kasa_type_of(0)\nka kasa_type_of(-9223372036854775808)\nka kasa_type_of(1.5)\nka kasa_type_of(nokware)\nka kasa_type_of(atoro)\nka kasa_type_of(\"hello\")\nka kasa_type_of([])\nka kasa_type_of(hwee)",
+      "expected_stdout": "integer\ninteger\ndecimal\nboolean\nboolean\ntext\nlist\nnull\n"
+    },
+    {
+      "name": "nested_and_function_types",
+      "source": "dwumadie foo(x)\n sanma x\nawiei\nka kasa_type_of([1, [2]])\nka kasa_type_of(foo)\nka kasa_type_of(nsɛm)\nka kasa_type_of(kasa_type_of)",
+      "expected_stdout": "list\nfunction\nbuiltin\nbuiltin\n"
+    },
+    {
+      "name": "shadowed_candidate_builtin",
+      "source": "ma kasa_type_of = \"shadowed\"\nka kasa_type_of",
+      "expected_stdout": "shadowed\n"
+    },
+    {
+      "name": "type_no_coercion",
+      "source": "ka kasa_type_of(\"10\")\nka kasa_type_of(nɔma(\"10\"))\nka kasa_type_of(nɔma(\"1.25\"))\nka kasa_type_of([nokware, 2])",
+      "expected_stdout": "text\ninteger\ndecimal\nlist\n"
+    }
+  ],
+  "errors": [
+    {
+      "name": "no_arguments",
+      "source": "ka kasa_type_of()",
+      "error_category": "TypeError"
+    },
+    {
+      "name": "two_arguments",
+      "source": "ka kasa_type_of(1,2)",
+      "error_category": "TypeError"
+    }
+  ]
+}
