@@ -56,3 +56,29 @@ If already on this branch, use `git pull --ff-only`. Do not discard local change
 5. Independently run end-to-end browser/WASM and full pytest/CMake regressions before making release claims.
 
 Do not merge until missing native parity and candidate naming/compatibility decisions are explicitly resolved. No cloud costs or service deployment.
+
+## Implementation update and maintainer verification — 2026-12-16
+
+The maintainer reports **ALL PASSED** for the requested Python/JavaScript candidate checks and retained no-install/Node regression checks. Detailed counts/logs were not pasted, so this is maintainer-reported acceptance, not assistant-side execution.
+
+Native implementation was subsequently added in `native/src/vm.cpp`:
+- The native VM installs `kasa_type_of` alongside existing built-ins.
+- It returns the same eight candidate labels for null, integer (including opt-in native big-integer representation), decimal, Boolean, text, list, function and builtin.
+- It uses the existing unary builtin arity check and value/bytecode execution machinery; no KBC1 wire-format mutation was made.
+- `native/tests/type_inspection_candidate_conformance.py` checks four source and KBC1 round-trip programs plus two expected native `TypeError` cases. **These native checks have NOT been executed and passed yet.**
+
+Because Windows PowerShell previously reported `cmake` unavailable, a previously compiled native executable **cannot** verify this new runtime built-in. Unlike previous stdlib-only changes, the native VM source itself changed, so running the old `kasa-native.exe` would yield an outdated or misleading result.
+
+### Native gate (requires an already available compiler/build environment)
+
+```powershell
+cd C:\Users\User\kasa_programming_language
+git pull --ff-only
+cmake -S native -B build/kasa-local -DCMAKE_BUILD_TYPE=Release
+cmake --build build/kasa-local --config Release --parallel 2
+python native/tests/type_inspection_candidate_conformance.py build/kasa-local/Release/kasa-native.exe
+```
+
+Only use these commands in an environment where CMake and a suitable C++20 toolchain are already available. Otherwise record the gate as **BLOCKED: no native build toolchain**, not passing. Do not install tools or trigger billable infrastructure without explicit instruction.
+
+**Merge remains blocked** pending verified native build and native/KBC1 fixture execution, and a deliberate decision on the provisional built-in name under the language-research policy. No CI, browser or production claims.
