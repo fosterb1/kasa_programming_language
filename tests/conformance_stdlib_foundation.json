@@ -34,6 +34,26 @@
       "name": "mixed_functions",
       "source": "ma values = [3, -5, 3, 0]\nka kasa_abs(kasa_sum(values))\nka kasa_count_equal(values, 3)\nka kasa_contains(values, -5)",
       "expected_stdout": "1\n2\nnokware\n"
+    },
+    {
+      "name": "g21_clamp_exact_bounds_and_extremes",
+      "source": "ka kasa_clamp(7, 7, 7)\nka kasa_clamp(-11, -5, 5)\nka kasa_clamp(11, -5, 5)\nka kasa_clamp(3, -5, 5)",
+      "expected_stdout": "7\n-5\n5\n3\n"
+    },
+    {
+      "name": "g21_sum_cancellation_and_zeros",
+      "source": "ka kasa_sum([-9, 4, 5])\nka kasa_sum([0, 0, 0])\nka kasa_sum([-5, -10, 3])",
+      "expected_stdout": "0\n0\n-12\n"
+    },
+    {
+      "name": "g21_collections_repeated_values_and_no_matches",
+      "source": "ma values = [4, 4, 4, 4]\nka kasa_count_equal(values, 4)\nka kasa_count_equal(values, -1)\nka kasa_contains(values, 4)\nka kasa_contains(values, 5)\nka values",
+      "expected_stdout": "4\n0\nnokware\natoro\n[4, 4, 4, 4]\n"
+    },
+    {
+      "name": "g21_nested_helpers_portable",
+      "source": "ma values = [-8, 3, 2]\nka kasa_abs(kasa_sum(values))\nka kasa_clamp(kasa_abs(-12), 1, 10)\nka kasa_count_equal(values, -8)\nka kasa_contains(values, 2)",
+      "expected_stdout": "3\n10\n1\nnokware\n"
     }
   ]
 }
