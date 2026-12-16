@@ -55,3 +55,9 @@ python native/tests/stdlib_foundation_conformance.py build/kasa-local/Release/ka
 Merge only after maintainer-reported negative-input and positive-baseline checks pass, with any native limitations recorded. Then design G2.1.5b by specifying a minimal, stable type-introspection behavior, which distinguishes integer, decimal, Boolean, text, list, and null without coercion. A future checked API should return explicit, structured failure results, not just rely on accidental arithmetic exceptions.
 
 No dependencies, cloud infrastructure, paid CI, release/publishing or production deployment are introduced.
+
+## Maintainer-reported acceptance — 2026-12-16
+
+The maintainer confirmed **ALL PASSED** after receiving the three 8-case negative-input runner commands and three 16-case positive-regression runner commands. Per-command terminal logs were not supplied for this checkpoint; these are maintainer-reported local results, not assistant-executed verification. The native runners use an existing binary, with its build freshness unverified. The Python verification is intentionally no-pytest; the full pytest suite and fresh CMake build remain separate release gates.
+
+GitHub branch comparison shows **five added files only**, zero commits behind main, and no changes to interpreter, native compiler, source library, pinned catalog or source linker. The eight cases assert a candidate **TypeError category** with no partial output rather than new language syntax or type predicates. This narrow G2.1.5a diagnostics-only slice is eligible for a normal merge under the standing per-phase authorization. G2.1.5b runtime/type-inspection design remains unimplemented.
