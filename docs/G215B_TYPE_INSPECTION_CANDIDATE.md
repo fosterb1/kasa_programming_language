@@ -94,3 +94,11 @@ Environment: Google Cloud Shell, temporary checkout `/tmp/kasa-g215b/source`, br
 - Outstanding: naming/governance of provisional global `kasa_type_of` built-in, broader native regression suite, Windows build parity, browser integration, full pytest. No production/release certification.
 
 **Merge decision:** hold until the project's lexical-review requirements or an explicitly approved experimental-name exception are resolved. The current implementation globally exposes `kasa_type_of` without an opt-in, so a provisional name alone does not constitute stable-language approval.
+
+## Maintainer-authorized experimental merge — 2026-12-16
+
+Maintainer explicitly requested **"MERGE AND PROCEED"** after reviewing the previously reported fresh Linux build/source/KBC1 passes and known outstanding gates. This provides authorization to merge the present **experimental technical identifier** `kasa_type_of`, **not** endorsement of its linguistic correctness or stable/public API status.
+
+Governance exception for this merge: the provisional identifier is an engineering-only candidate, subject to the existing `docs/LANGUAGE_RESEARCH_POLICY.md` lexical review *before* any stable Kasa release or renaming decision. This is not a new Twi keyword and must not be marketed as linguistically validated. Track follow-up for the proposed term, native regressions, Windows build and browser compatibility. The feature does not impose new bytecode-format requirements and can be replaced or renamed while experimental.
+
+Acceptance record: Python/JavaScript checks (maintainer reported), freshly rebuilt GNU C++ 13.3.0 Linux `kasa-native`, four native/KBC1 scenarios and two native error cases (maintainer supplied terminal transcript). Full native suite, Windows, browser/WASM and pytest not verified; merge is **not release certification**.
