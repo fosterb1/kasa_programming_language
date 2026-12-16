@@ -33,3 +33,23 @@ awiei
 dwumadie kasa_clamp_bounds_valid(low, high)
     sanma low <= high
 awiei
+
+# Portability checks for signed 64-bit operands, before arithmetic.
+# These predicates do NOT change arbitrary-precision Kasa semantics.
+dwumadie kasa_abs_int64_safe(n)
+    sanma n != -9223372036854775808
+awiei
+
+dwumadie kasa_add_int64_safe(a, b)
+    sɛ a > 0 a
+        sɛ b > 0 a
+            sanma b <= 9223372036854775807 - a
+        awiei
+    awiei
+    sɛ a < 0 a
+        sɛ b < 0 a
+            sanma b >= -9223372036854775808 - a
+        awiei
+    awiei
+    sanma nokware
+awiei
