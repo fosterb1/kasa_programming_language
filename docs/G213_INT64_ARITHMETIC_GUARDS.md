@@ -81,3 +81,9 @@ python scripts/verify_g213_stdlib_no_pytest.py
 ```
 
 **Merge gate remains open** until the no-install Python check is reported passing, with any test scope exceptions documented. A CMake/native fresh build is a separate unresolved portability gate, not a silently passed step. Avoid re-running missing tools without purpose.
+
+## Maintainer acceptance — 2026-12-16
+
+Maintainer reports **PASSED** for `python scripts/verify_g213_stdlib_no_pytest.py` after the added no-dependency Python verification script was pulled. Prior recorded results: 13/13 Node tests and 13/13 native-source/KBC1 tests using the existing native executable. Full pytest suite was not run (pytest missing), and native fresh CMake build was not run (CMake missing), so **fresh native build parity and full pytest regressions remain open**. No independent assistant-side execution is claimed; approval is based on maintainer-reported local results and the isolated code/diff review. The opt-in predicates assume signed-int64 inputs; no automatic overflow or input-type enforcement is shipped.
+
+Under standing authorization to merge individually verified phases, accept this narrow experimental G2.1.3 slice while leaving the outstanding full-build/release gates explicitly unresolved. Do not claim a stable/production release.
