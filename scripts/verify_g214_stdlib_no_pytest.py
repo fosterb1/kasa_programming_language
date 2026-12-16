@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dependency-free local G2.1.4 Python stdlib and catalog checks.
 
-Run: python scripts/verify_g216_stdlib_no_pytest.py
+Run: python scripts/verify_g214_stdlib_no_pytest.py
 No package installs, writes, network calls, or native compilation.
 This is a focused supplementary check, NOT a replacement for the full pytest suite.
 """
