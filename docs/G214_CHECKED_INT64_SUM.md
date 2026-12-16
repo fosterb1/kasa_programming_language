@@ -63,3 +63,11 @@ An existing executable can execute freshly generated Kasa source and KBC1 via th
 ## Acceptance
 
 Before a normal merge into `main`, record passing catalog+Python 16/16, Node 16/16, and native/KBC1 16/16 with toolchain freshness limitations explicitly noted. Keep experimental source-level API status and do not advertise production-grade overflow handling. Next: numeric type and operand-domain validation, and a stable structured failure result contract.
+
+## Maintainer acceptance — 2026-12-16
+
+The maintainer confirmed **ALL PASSED** in response to the requested local Python 16-case verifier, Node 16-case conformance runner, and native-source/KBC1 16-case runner. Individual command logs were not pasted for this checkpoint; therefore these are **maintainer-reported results**, not independent CI or assistant-side runtime test evidence. The native test uses an existing executable; its build freshness remains unverified, and the previously unavailable pytest/CMake tools mean full regression/build certification is not implied.
+
+Final GitHub branch review found exactly the six scoped files described above, no commits behind `main`, and confirmed the checked-sum function checks additions before performing them. The actual GitHub blob of `stdlib/experimental/math.kasa` matches the legacy linker source pin `e32a5cc41f22188b047592ba6a3296474a53115c`. Experimental numeric-operand assumptions and all release limitations remain unchanged.
+
+**Merge eligibility:** isolated G2.1.4 checked-summation source/test/doc change eligible for a normal merge commit under standing per-phase authorization; do not treat this as general input validation, guaranteed fresh native verification, or production readiness.
