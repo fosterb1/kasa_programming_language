@@ -61,3 +61,23 @@ Native executable path may vary by generator; confirm that file exists before in
 4. Preserve pending real-browser WASM parity, Windows/macOS runtime certification and stable-import status.
 
 No production deployment, paid CI, bytecode format change or broad public release is authorized by this work.
+
+## Windows verification evidence and no-install fallback — 2026-12-16
+
+User-supplied Windows PowerShell output:
+- `python scripts/validate_kasa_catalog.py`: module exports printed for math including both new safety functions; full pass banner not pasted.
+- `node --test tests/test_stdlib_foundation.cjs`: **13 passed, 0 failed**.
+- `python -m pytest ...`: **not executed** because active Python 3.15 lacks `pytest` (`No module named pytest`).
+- `cmake -S ...` / `cmake --build ...`: **not executed** because `cmake` command is unavailable in PATH.
+- `python native/tests/stdlib_foundation_conformance.py build/kasa-local/Release/kasa-native.exe`: **13/13 passed**, testing native source and KBC1 paths using an **existing binary**. Its build revision/freshness is unverified; the compile commands did not run.
+
+To avoid forcing an installation, `scripts/verify_g213_stdlib_no_pytest.py` was added. It imports the reference Kasa interpreter from the local `src` directory, validates the pinned catalog, and executes all 13 shared standard-library conformance cases with standard-library Python only. This new runner is **not yet reported as executed** and does not replace the broader pytest suites or fresh native build.
+
+```powershell
+cd C:\Users\User\kasa_programming_language
+git status --short
+git pull --ff-only
+python scripts/verify_g213_stdlib_no_pytest.py
+```
+
+**Merge gate remains open** until the no-install Python check is reported passing, with any test scope exceptions documented. A CMake/native fresh build is a separate unresolved portability gate, not a silently passed step. Avoid re-running missing tools without purpose.
