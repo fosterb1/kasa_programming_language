@@ -82,3 +82,15 @@ python native/tests/type_inspection_candidate_conformance.py build/kasa-local/Re
 Only use these commands in an environment where CMake and a suitable C++20 toolchain are already available. Otherwise record the gate as **BLOCKED: no native build toolchain**, not passing. Do not install tools or trigger billable infrastructure without explicit instruction.
 
 **Merge remains blocked** pending verified native build and native/KBC1 fixture execution, and a deliberate decision on the provisional built-in name under the language-research policy. No CI, browser or production claims.
+
+## Fresh Linux C++20 and KBC1 verification — maintainer terminal output, 2026-12-16
+
+Environment: Google Cloud Shell, temporary checkout `/tmp/kasa-g215b/source`, branch `dev/g215b-type-inspection-candidate-20261216`; GNU C++ compiler **13.3.0**, Release build output in `/tmp/kasa-g215b/build/kasa-native`. Maintainer pasted complete compilation and conformance-run output.
+
+- `cmake -S native -B /tmp/kasa-g215b/build -DCMAKE_BUILD_TYPE=Release` — **PASS** configuration/generation.
+- `cmake --build /tmp/kasa-g215b/build --target kasa-native --parallel 2` — **PASS**, linked `kasa-native` (100%). Two nonfatal `-Wunused-parameter` warnings in `native/src/bytecode.cpp` for `version` in `writeValue` and `readValue`.
+- `python3 native/tests/type_inspection_candidate_conformance.py /tmp/kasa-g215b/build/kasa-native` — **PASS**: four native source/KBC1 programs (`primitive_types_distinct`, `nested_and_function_types`, `shadowed_candidate_builtin`, `type_no_coercion`) and two expected `TypeError` cases (`no_arguments`, `two_arguments`).
+- This clears the **fresh Linux native build and candidate conformance gate**, unlike the stale Windows executable. The run is independently reproducible from the committed branch but is **maintainer executed**, not assistant executed.
+- Outstanding: naming/governance of provisional global `kasa_type_of` built-in, broader native regression suite, Windows build parity, browser integration, full pytest. No production/release certification.
+
+**Merge decision:** hold until the project's lexical-review requirements or an explicitly approved experimental-name exception are resolved. The current implementation globally exposes `kasa_type_of` without an opt-in, so a provisional name alone does not constitute stable-language approval.
