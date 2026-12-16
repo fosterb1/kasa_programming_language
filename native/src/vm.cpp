@@ -293,6 +293,18 @@ class VM{
         }
         if(args.size()!=1)error(t,"TypeError",b.name+" expects one argument");
         const Value&v=args[0];
+        // Experimental technical built-in; preserve distinct integer/decimal/Boolean values.
+        if(b.name=="kasa_type_of"){
+            if(holds_alternative<monostate>(v.data))return Value(string("null"));
+            if(integer(v))return Value(string("integer"));
+            if(holds_alternative<double>(v.data))return Value(string("decimal"));
+            if(holds_alternative<bool>(v.data))return Value(string("boolean"));
+            if(holds_alternative<string>(v.data))return Value(string("text"));
+            if(holds_alternative<shared_ptr<List>>(v.data))return Value(string("list"));
+            if(holds_alternative<shared_ptr<Function>>(v.data))return Value(string("function"));
+            if(holds_alternative<Builtin>(v.data))return Value(string("builtin"));
+            error(t,"TypeError","Unsupported runtime value type");
+        }
         if(b.name=="nsɛm")return Value(display(v));
         if(b.name=="tentɛn"){
             if(holds_alternative<shared_ptr<List>>(v.data))return Value(static_cast<int64_t>(get<shared_ptr<List>>(v.data)->items.size()));
@@ -434,7 +446,7 @@ public:
     }
     void run(shared_ptr<Chunk>code){
         auto env=makeEnvironment();
-        for(const char*s:{"bisa","tentɛn","nɔma","nsɛm"})env->values[s]=Value(Builtin{s});
+        for(const char*s:{"bisa","tentɛn","nɔma","nsɛm","kasa_type_of"})env->values[s]=Value(Builtin{s});
         runChunk(code,env);
     }
 };
