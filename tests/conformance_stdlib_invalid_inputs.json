@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "description": "G2.1.5 experimental math error-category contract. Programs print no output before failing; no new type builtin or stable import syntax.",
+  "libraries": [
+    "stdlib/experimental/math.kasa",
+    "stdlib/experimental/collections.kasa"
+  ],
+  "cases": [
+    {
+      "name": "checked_sum_non_list_integer",
+      "source": "ka kasa_sum_int64_checked(7)",
+      "error_category": "TypeError"
+    },
+    {
+      "name": "checked_sum_non_list_boolean",
+      "source": "ka kasa_sum_int64_checked(nokware)",
+      "error_category": "TypeError"
+    },
+    {
+      "name": "checked_sum_non_list_text",
+      "source": "ka kasa_sum_int64_checked(\"123\")",
+      "error_category": "TypeError"
+    },
+    {
+      "name": "checked_sum_text_element",
+      "source": "ka kasa_sum_int64_checked([1, \"2\"])",
+      "error_category": "TypeError"
+    },
+    {
+      "name": "checked_sum_boolean_element",
+      "source": "ka kasa_sum_int64_checked([1, nokware])",
+      "error_category": "TypeError"
+    },
+    {
+      "name": "checked_sum_nested_list_element",
+      "source": "ka kasa_sum_int64_checked([1, [2]])",
+      "error_category": "TypeError"
+    },
+    {
+      "name": "int64_add_text_operand",
+      "source": "ka kasa_add_int64_safe(1, \"2\")",
+      "error_category": "TypeError"
+    },
+    {
+      "name": "clamp_bounds_text_operand",
+      "source": "ka kasa_clamp_bounds_valid(0, \"10\")",
+      "error_category": "TypeError"
+    }
+  ]
+}
