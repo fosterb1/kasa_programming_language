@@ -8,10 +8,12 @@
         "kasa_abs",
         "kasa_clamp",
         "kasa_sum",
-        "kasa_clamp_bounds_valid"
+        "kasa_clamp_bounds_valid",
+        "kasa_abs_int64_safe",
+        "kasa_add_int64_safe"
       ],
       "dependencies": [],
-      "content_identity": "sha256:360c4bc9751c92ba5458a8086b616252462e282eef87f8a1b78d648a3aee1c60"
+      "content_identity": "sha256:d972d1bdc93907455ad96a44243bd7f186b27589584677e190049360b2c3be18"
     },
     {
       "id": "collections",
