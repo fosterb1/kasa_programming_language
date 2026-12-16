@@ -63,3 +63,9 @@ Next implement checked argument/type contracts and a reviewed source identity up
 - Direct `python scripts/validate_kasa_catalog.py` failed with `ModuleNotFoundError: No module named 'kasa'`: invoking a script by its pathname does not automatically add repository `src` to Python's import path.
 - The documented command now sets `PYTHONPATH` to the repository `src` directory in the current PowerShell session before invoking the validator; **validator pass is pending**. This is a test-environment fix, not a catalog hash/source mutation.
 - Python pytest and native/KBC1 outcomes for this checkpoint have not yet been supplied. Do not merge until the acceptance gate is evidenced.
+
+## Final maintainer acceptance — 2026-12-16
+
+The maintainer subsequently confirmed **ALL PASSED** after the 10/10 Node JavaScript result and the documented `PYTHONPATH` correction. This acceptance covers the requested remaining Python/catalog and applicable local native/KBC1 checks according to the maintainer's summary; the detailed terminal logs/counts of those other checks were not pasted into this conversation. Accordingly this is **maintainer-reported acceptance**, not independent cloud/assistant execution or a full release certification.
+
+The change remains limited to shared conformance fixtures and this documentation; no runtime, parser, compiler, catalog identity, pinned source linker or experimental API implementation changed. The isolated G2.1.1 slice is eligible for normal merge into `main` under the maintainer's standing authorization. G2.1.2 argument and numeric boundary design stays separate and experimental.
