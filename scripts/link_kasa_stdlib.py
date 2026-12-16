@@ -17,7 +17,7 @@ OUTPUT_ROOT = ROOT / "build" / "stdlib-linked"
 # Git object IDs are pinned to the reviewed source bytes. SHA-1 is for
 # accidental mutation detection, NOT publisher authentication.
 LIBRARIES = {
-    "math": ("stdlib/experimental/math.kasa", "0759d7435eb0d5ce7c569ffb4a85b5e6987cbcb4"),
+    "math": ("stdlib/experimental/math.kasa", "c48dffdad6c23cb59289c5a27a75d4f6a795a41f"),
     "collections": ("stdlib/experimental/collections.kasa", "fc68babc09c7e51d68f84415830ff0ba68bbafa9"),
 }
 NAME = re.compile(r"^[a-z][a-z0-9_]*$", re.ASCII)
