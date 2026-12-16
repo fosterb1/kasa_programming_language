@@ -27,7 +27,7 @@ def main() -> int:
     data = json.loads((ROOT / "tests" / "conformance_stdlib_foundation.json").read_text(encoding="utf-8"))
     sources = "\n".join((ROOT / rel).read_text(encoding="utf-8") for rel in data["libraries"])
     cases = data["cases"]
-    assert len(cases) == 16, f"Expected 16 scenarios, got {len(cases)}"
+    assert len(cases) >= 16, f"Expected at least 16 baseline scenarios, got {len(cases)}"
     for case in cases:
         output = io.StringIO()
         Interpreter(stdout=output).run(parse(sources + "\n" + case["source"] + "\n"))

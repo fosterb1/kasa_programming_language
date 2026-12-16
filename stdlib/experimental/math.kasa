@@ -69,3 +69,32 @@ dwumadie kasa_sum_int64_checked(values)
     awiei
     sanma [nokware, total]
 awiei
+
+# G2.1.6 experimental type-validated signed-int64 sum.
+# No coercion; invalid type, out-of-range operands and overflow => [atoro, 0].
+# Inputs are validated before arithmetic, preserving the prior checked API.
+dwumadie kasa_sum_int64_validated(values)
+    sɛ kasa_type_of(values) != "list" a
+        sanma [atoro, 0]
+    awiei
+    ma total = 0
+    ma i = 0
+    bere_a i < tentɛn(values)
+        ma value = values[i]
+        sɛ kasa_type_of(value) != "integer" a
+            sanma [atoro, 0]
+        awiei
+        sɛ value < -9223372036854775808 a
+            sanma [atoro, 0]
+        awiei
+        sɛ value > 9223372036854775807 a
+            sanma [atoro, 0]
+        awiei
+        sɛ ɛnyɛ kasa_add_int64_safe(total, value) a
+            sanma [atoro, 0]
+        awiei
+        ma total = total + value
+        ma i = i + 1
+    awiei
+    sanma [nokware, total]
+awiei

@@ -84,6 +84,26 @@
       "name": "g214_checked_sum_intermediate_negative_overflow",
       "source": "ka kasa_sum_int64_checked([-9223372036854775808, -1, 1])\nka kasa_sum_int64_checked([-9223372036854775808, 1, -1])\nka kasa_sum_int64_checked([-9223372036854775807, -1])",
       "expected_stdout": "[atoro, 0]\n[nokware, -9223372036854775808]\n[nokware, -9223372036854775808]\n"
+    },
+    {
+      "name": "g216_validated_empty_and_valid",
+      "source": "ka kasa_sum_int64_validated([])\nka kasa_sum_int64_validated([2, -3, 1])\nka kasa_sum_int64_validated([-9223372036854775808, 9223372036854775807])",
+      "expected_stdout": "[nokware, 0]\n[nokware, 0]\n[nokware, -1]\n"
+    },
+    {
+      "name": "g216_validated_reject_nonlists",
+      "source": "ka kasa_sum_int64_validated(7)\nka kasa_sum_int64_validated(\"12\")\nka kasa_sum_int64_validated(hwee)",
+      "expected_stdout": "[atoro, 0]\n[atoro, 0]\n[atoro, 0]\n"
+    },
+    {
+      "name": "g216_validated_reject_wrong_element_types",
+      "source": "ka kasa_sum_int64_validated([1, \"2\"])\nka kasa_sum_int64_validated([1, nokware])\nka kasa_sum_int64_validated([1, 1.5])\nka kasa_sum_int64_validated([[1]])",
+      "expected_stdout": "[atoro, 0]\n[atoro, 0]\n[atoro, 0]\n[atoro, 0]\n"
+    },
+    {
+      "name": "g216_validated_intermediate_overflow",
+      "source": "ka kasa_sum_int64_validated([9223372036854775807, 1])\nka kasa_sum_int64_validated([-9223372036854775808, -1])\nka kasa_sum_int64_validated([9223372036854775807, -1, 1])",
+      "expected_stdout": "[atoro, 0]\n[atoro, 0]\n[nokware, 9223372036854775807]\n"
     }
   ]
 }
