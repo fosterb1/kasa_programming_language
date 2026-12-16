@@ -20,7 +20,7 @@ BINDING_POWER = {"OR": 10, "AND": 20, "==": 30, "!=": 30, "<": 40, "<=": 40, ">"
                  "+": 50, "-": 50, "*": 60, "/": 60, "%": 60}
 COMPARISONS = {"<", "<=", ">", ">=", "==", "!="}
 # Auditable vocabulary: see docs/keyword_evidence.json before adding Twi built-ins.
-BUILTIN_NAMES = frozenset({"bisa", "tentɛn", "nɔma", "nsɛm"})
+BUILTIN_NAMES = frozenset({"bisa", "tentɛn", "nɔma", "nsɛm", "kasa_type_of"})
 MAX_OUTPUT_CHARACTERS = 64_000
 MAX_CONTAINER_SIZE = 10_000
 MAX_STRING_SIZE = 1_000_000
@@ -699,6 +699,25 @@ class Interpreter:
         if len(args) != 1:
             self.error(token, "TypeError", f"'{name}' expects 1 argument, got {len(args)}")
         value = args[0]
+        # G2.1.5b provisional technical name; not an approved Twi keyword.
+        if name == "kasa_type_of":
+            if value is None:
+                return "null"
+            if type(value) is bool:
+                return "boolean"
+            if type(value) is int:
+                return "integer"
+            if type(value) is float:
+                return "decimal"
+            if type(value) is str:
+                return "text"
+            if type(value) is list:
+                return "list"
+            if isinstance(value, UserFunction):
+                return "function"
+            if isinstance(value, Builtin):
+                return "builtin"
+            self.error(token, "TypeError", "Unsupported runtime value type")
         if name == "tentɛn":
             if not isinstance(value, (str, list)):
                 self.error(token, "TypeError", "'tentɛn' requires text or a list")
